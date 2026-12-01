@@ -17,18 +17,23 @@ public class CharacterTileInfo : MonoBehaviour, IPointerEnterHandler, IPointerEx
     public GameObject charModel;
     public int highScore;
     public Animator selectFlash;
-    public Sprite stockIcon;
+    public Sprite charIcon;
 
     public bool isHoverOver = false;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        
     }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
         PlayerPuckMovement puck = FindAnyObjectByType<PlayerPuckMovement>();
+        if (puck.currentState != PuckState.PutDown)
+        {
+           CharacterSelectManager.Instance.HoverCharacter(this);
+        }
         puck.SetPuckState((int)PuckState.PickUp);
         isHoverOver = true;
         Debug.Log("is hover");
@@ -38,7 +43,12 @@ public class CharacterTileInfo : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         PlayerPuckMovement puck = FindAnyObjectByType<PlayerPuckMovement>();
         puck.SetPuckState((int)PuckState.Hidden);
+        if (puck.currentState != PuckState.PutDown || puck.currentState == PuckState.Hidden)
+        {
+            
+        }
         isHoverOver = false;
+
         Debug.Log("is not hover");
     }
 
@@ -55,7 +65,7 @@ public class CharacterTileInfo : MonoBehaviour, IPointerEnterHandler, IPointerEx
         else
         {
             var thisButton = GetComponent<Button>();
-            charModel.SetActive(false);
+            //charModel.SetActive(false);
             thisButton.interactable = true;
         }
     }

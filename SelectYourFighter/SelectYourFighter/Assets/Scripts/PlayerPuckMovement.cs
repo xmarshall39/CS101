@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections.Generic;
+using TMPro;
 
 public class PlayerPuckMovement : MonoBehaviour
 {
@@ -14,6 +15,7 @@ public class PlayerPuckMovement : MonoBehaviour
     public float returnPuckAnimTime = 0.2f;
     private float returnPuckAnimElapsed = 0f;
     private CharacterTileInfo[] buttonDetect;
+    public TextMeshProUGUI charNamePlate;
 
     public void SetPuckState(int newState)
     {
@@ -40,6 +42,7 @@ public class PlayerPuckMovement : MonoBehaviour
     void Start()
     {
         buttonDetect = FindObjectsByType<CharacterTileInfo>(FindObjectsSortMode.InstanceID);
+        charNamePlate.text = "";
     }
 
     // Update is called once per frame
@@ -91,9 +94,9 @@ public class PlayerPuckMovement : MonoBehaviour
                  */
                 mousePos = Mouse.current.position.ReadValue() + puckOffset;
                 Vector2 puckDownPos = lastMousePos;
-
+                charNamePlate.text = "";
                 float animProgress = returnPuckAnimElapsed / returnPuckAnimTime;
-                float lerpProgress = returnPuckAnimElapsed / (returnPuckAnimTime * 0.1f);
+                float lerpProgress = returnPuckAnimElapsed / (returnPuckAnimTime * 0.5f);
                 playerPuck.anchoredPosition = Vector3.Slerp(puckDownPos, mousePos, lerpProgress);
                 returnPuckAnimElapsed += Time.deltaTime;
 
@@ -108,7 +111,7 @@ public class PlayerPuckMovement : MonoBehaviour
                     
                 }
 
-                    if (animProgress >= 1 && isInsideGrid)
+                    if (lerpProgress >= 1 && isInsideGrid)
                     {
                         returnPuckAnimElapsed = 0;
                         currentState = PuckState.PickUp;

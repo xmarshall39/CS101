@@ -441,7 +441,7 @@ MonoBehaviour:
   charModel: {fileID: 1834250330}
   highScore: 9999999
   selectFlash: {fileID: 0}
-  stockIcon: {fileID: 0}
+  charIcon: {fileID: -120982743, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
 --- !u!114 &54632267
 MonoBehaviour:
@@ -1215,7 +1215,7 @@ MonoBehaviour:
   charModel: {fileID: 679144081}
   highScore: 9999999
   selectFlash: {fileID: 0}
-  stockIcon: {fileID: 0}
+  charIcon: {fileID: 1025827226, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
 --- !u!114 &290571191
 MonoBehaviour:
@@ -1685,6 +1685,7 @@ MonoBehaviour:
   charAnnouncementsource: {fileID: 902091877}
   charModelRotate: {fileID: 0}
   soundTracksource: {fileID: 632747530}
+  charSymbol: {fileID: 217719913}
 --- !u!114 &380101948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1938,7 +1939,7 @@ MonoBehaviour:
   charModel: {fileID: 899786468}
   highScore: 9999999
   selectFlash: {fileID: 0}
-  stockIcon: {fileID: 0}
+  charIcon: {fileID: 103299952, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
 --- !u!114 &424051967
 MonoBehaviour:
@@ -2062,6 +2063,7 @@ MonoBehaviour:
   puckOffset: {x: 5, y: 3}
   lastMousePos: {x: 0, y: 0}
   returnPuckAnimTime: 0.5
+  charNamePlate: {fileID: 1809423807}
 --- !u!1 &492317072
 GameObject:
   m_ObjectHideFlags: 0
@@ -2240,7 +2242,7 @@ MonoBehaviour:
   charModel: {fileID: 242060622}
   highScore: 9999999
   selectFlash: {fileID: 0}
-  stockIcon: {fileID: 0}
+  charIcon: {fileID: 957489859, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
 --- !u!114 &537826477
 MonoBehaviour:
@@ -4125,7 +4127,7 @@ MonoBehaviour:
   charModel: {fileID: 649513066}
   highScore: 9999999
   selectFlash: {fileID: 0}
-  stockIcon: {fileID: 0}
+  charIcon: {fileID: 916847946, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
 --- !u!114 &933138450
 MonoBehaviour:
@@ -4429,7 +4431,7 @@ MonoBehaviour:
   charModel: {fileID: 1798168683}
   highScore: 9999999
   selectFlash: {fileID: 0}
-  stockIcon: {fileID: 0}
+  charIcon: {fileID: -1998903348, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
 --- !u!114 &1016980539
 MonoBehaviour:
@@ -5029,7 +5031,7 @@ MonoBehaviour:
   charModel: {fileID: 761146287}
   highScore: 9999999
   selectFlash: {fileID: 0}
-  stockIcon: {fileID: 0}
+  charIcon: {fileID: -144549004, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
 --- !u!114 &1160688752
 MonoBehaviour:
@@ -5715,7 +5717,7 @@ MonoBehaviour:
   charModel: {fileID: 273991891}
   highScore: 9999999
   selectFlash: {fileID: 0}
-  stockIcon: {fileID: 0}
+  charIcon: {fileID: -2065150423, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
 --- !u!114 &1333619508
 MonoBehaviour:
@@ -5882,7 +5884,7 @@ MonoBehaviour:
   charModel: {fileID: 1730630550}
   highScore: 9999999
   selectFlash: {fileID: 0}
-  stockIcon: {fileID: 0}
+  charIcon: {fileID: -120982743, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
 --- !u!114 &1345223974
 MonoBehaviour:
@@ -6248,7 +6250,7 @@ MonoBehaviour:
   charModel: {fileID: 1081471916}
   highScore: 9999999
   selectFlash: {fileID: 0}
-  stockIcon: {fileID: 0}
+  charIcon: {fileID: 1782289781, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
 --- !u!114 &1392476467
 MonoBehaviour:
@@ -6738,7 +6740,7 @@ MonoBehaviour:
   charModel: {fileID: 72653342}
   highScore: 9999999
   selectFlash: {fileID: 0}
-  stockIcon: {fileID: 0}
+  charIcon: {fileID: 1782289781, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
 --- !u!114 &1485134058
 MonoBehaviour:
@@ -8976,7 +8978,7 @@ MonoBehaviour:
   charModel: {fileID: 1778318133}
   highScore: 9999999
   selectFlash: {fileID: 0}
-  stockIcon: {fileID: 0}
+  charIcon: {fileID: 619594486, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
 --- !u!114 &2143290709
 MonoBehaviour:

@@ -1,10 +1,33 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.UI;
 using TMPro;
 
 
 public class CharacterSelectManager : MonoBehaviour
 {
+
+    /*Singleton
+    // Static Instance - This is what we access from everywhere
+    // Duplicate Deletion - Make sure only ONE instance exists
+    // Assign Instance Early - This object should be initialized as early as possible
+    */
+
+    private static CharacterSelectManager _instance;
+    public static CharacterSelectManager Instance { get => _instance; }
+
+    private void Awake()
+    {
+        if (_instance != null)
+        {
+            Destroy(this.gameObject);
+        }
+        else
+        {
+            _instance = this;
+        }
+    }
+
     [HideInInspector]
     public CharacterTileInfo selectedCharacter = null;
 
@@ -31,13 +54,14 @@ public class CharacterSelectManager : MonoBehaviour
     public AudioSource charAnnouncementsource;
     public GameObject charModelRotate;
     public AudioSource soundTracksource;
+    public Image charSymbol;
+    private CharacterTileInfo[] characterModels;
     public void SelectCharacter(CharacterTileInfo character)
     {
         charModelRotate = character.charModel;
         if (false)
         {
             // open doors
-            charModelRotate.SetActive(false);
         }
 
         else
@@ -65,14 +89,28 @@ public class CharacterSelectManager : MonoBehaviour
             charAnnouncementsource.Play();
             charModelRotate = character.charModel;
             charModelRotate.SetActive(true);
+            charSymbol.sprite = character.charIcon;
             
         }
 
     }
+
+    public void HoverCharacter(CharacterTileInfo character)
+    {
+            charModelRotate = character.charModel;
+            character.charModel.SetActive(true);
+            charSymbol.sprite = character.charIcon;
+            highScoreText.text = character.highScore.ToString();
+            charText.text = character.charName;
+
+            characterModels = FindObjectsByType<CharacterTileInfo>(FindObjectsSortMode.InstanceID);
+            //for each model in charactermodels
+            // turn off model, except the one you hover on
+    }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
