@@ -439,7 +439,7 @@ MonoBehaviour:
   charName: LUIGI
   charAnnounced: {fileID: 8300000, guid: c3eba00718bcb2e4aa5bac3f55fa38f2, type: 3}
   charModel: {fileID: 1834250330}
-  highScore: 9999999
+  highScore: 10101
   selectFlash: {fileID: 0}
   charIcon: {fileID: -120982743, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
@@ -1044,7 +1044,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 249303869}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1177127724}
+        m_TargetAssemblyTypeName: StockSelect, Assembly-CSharp
+        m_MethodName: IncreaseStock
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1001 &273991889
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1213,7 +1225,7 @@ MonoBehaviour:
   charName: C. FALCON
   charAnnounced: {fileID: 8300000, guid: 99dfffbf26014d647a48539321f7f40d, type: 3}
   charModel: {fileID: 679144081}
-  highScore: 9999999
+  highScore: 350000
   selectFlash: {fileID: 0}
   charIcon: {fileID: 1025827226, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
@@ -1937,7 +1949,7 @@ MonoBehaviour:
   charName: KIRBY
   charAnnounced: {fileID: 8300000, guid: 426b645ab1ac85a4eaa767eba106773c, type: 3}
   charModel: {fileID: 899786468}
-  highScore: 9999999
+  highScore: 88098
   selectFlash: {fileID: 0}
   charIcon: {fileID: 103299952, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
@@ -2240,7 +2252,7 @@ MonoBehaviour:
   charName: FOX
   charAnnounced: {fileID: 8300000, guid: 159731b3f1632b14397c010d692c8445, type: 3}
   charModel: {fileID: 242060622}
-  highScore: 9999999
+  highScore: 673809
   selectFlash: {fileID: 0}
   charIcon: {fileID: 957489859, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
@@ -3948,7 +3960,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 60, y: -3.7993}
+  m_AnchoredPosition: {x: 18, y: -3.7993}
   m_SizeDelta: {x: 8, y: 8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &910101555
@@ -4125,7 +4137,7 @@ MonoBehaviour:
   charName: YOSHI
   charAnnounced: {fileID: 8300000, guid: ebed639bdac5e2240a5d63248759c702, type: 3}
   charModel: {fileID: 649513066}
-  highScore: 9999999
+  highScore: 276543
   selectFlash: {fileID: 0}
   charIcon: {fileID: 916847946, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
@@ -4429,7 +4441,7 @@ MonoBehaviour:
   charName: SAMUS
   charAnnounced: {fileID: 8300000, guid: 91d4faee18d8d9342974d9c38f8b62b5, type: 3}
   charModel: {fileID: 1798168683}
-  highScore: 9999999
+  highScore: 899
   selectFlash: {fileID: 0}
   charIcon: {fileID: -1998903348, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
@@ -5029,7 +5041,7 @@ MonoBehaviour:
   charName: NESS
   charAnnounced: {fileID: 8300000, guid: e9f6b62363c8dfd42a27874d02bf4b95, type: 3}
   charModel: {fileID: 761146287}
-  highScore: 9999999
+  highScore: 806578
   selectFlash: {fileID: 0}
   charIcon: {fileID: -144549004, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
@@ -5233,7 +5245,6 @@ MonoBehaviour:
   - {fileID: 1990441675}
   - {fileID: 910101553}
   currentStock: 3
-  Stock: {fileID: 1309967430}
 --- !u!1 &1196590907
 GameObject:
   m_ObjectHideFlags: 0
@@ -5579,7 +5590,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 32, y: -3.7993}
+  m_AnchoredPosition: {x: 18, y: -3.7993}
   m_SizeDelta: {x: 8, y: 8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1309967432
@@ -5715,7 +5726,7 @@ MonoBehaviour:
   charName: DK
   charAnnounced: {fileID: 8300000, guid: a72fc705e8b1ed14fa36a7386f517bd2, type: 3}
   charModel: {fileID: 273991891}
-  highScore: 9999999
+  highScore: 8
   selectFlash: {fileID: 0}
   charIcon: {fileID: -2065150423, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
@@ -5882,7 +5893,7 @@ MonoBehaviour:
   charName: MARIO
   charAnnounced: {fileID: 8300000, guid: b15905a51d492604b9e4224a449065f1, type: 3}
   charModel: {fileID: 1730630550}
-  highScore: 9999999
+  highScore: 222222
   selectFlash: {fileID: 0}
   charIcon: {fileID: -120982743, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
@@ -6073,7 +6084,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1351061206}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1177127724}
+        m_TargetAssemblyTypeName: StockSelect, Assembly-CSharp
+        m_MethodName: DecreaseStock
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &1390068439
 GameObject:
   m_ObjectHideFlags: 0
@@ -6248,7 +6271,7 @@ MonoBehaviour:
   charName: PUMMELUFF
   charAnnounced: {fileID: 8300000, guid: c2377cad11e319c46be755e498b21a16, type: 3}
   charModel: {fileID: 1081471916}
-  highScore: 9999999
+  highScore: 756765
   selectFlash: {fileID: 0}
   charIcon: {fileID: 1782289781, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
@@ -6738,7 +6761,7 @@ MonoBehaviour:
   charName: PIKACHU
   charAnnounced: {fileID: 8300000, guid: 7c24ecd8a448fa349a88b54c35fef260, type: 3}
   charModel: {fileID: 72653342}
-  highScore: 9999999
+  highScore: 246789
   selectFlash: {fileID: 0}
   charIcon: {fileID: 1782289781, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
@@ -8455,7 +8478,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 46, y: -3.7993}
+  m_AnchoredPosition: {x: 18, y: -3.7993}
   m_SizeDelta: {x: 8, y: 8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1990441677
@@ -8976,7 +8999,7 @@ MonoBehaviour:
   charName: LINK
   charAnnounced: {fileID: 8300000, guid: b4282023ed36153418ac3b55d13b1e8c, type: 3}
   charModel: {fileID: 1778318133}
-  highScore: 9999999
+  highScore: 12
   selectFlash: {fileID: 0}
   charIcon: {fileID: 619594486, guid: 6154619f0250115419c662055121a8f5, type: 3}
   isHoverOver: 0
