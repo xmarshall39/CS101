@@ -80,10 +80,10 @@ public class CharacterSelectManager : MonoBehaviour
                     levels (PlasticGui known level by default)
                     stock amount (PlasticGui known stock by default)
             */
-            
-            highScoreText.text = character.highScore.ToString();
-            charText.text = character.charName;
 
+            highScoreText.text = pad_an_int(character.highScore, 8);
+            //highScoreText.text = character.highScore.ToString();
+            charText.text = character.charName;
 
             charAnnouncementsource.clip = character.charAnnounced;
             charAnnouncementsource.Play();
@@ -105,13 +105,28 @@ public class CharacterSelectManager : MonoBehaviour
         }
 
     }
+    static string pad_an_int(int N, int P)
+    {
+        string s = "{0:";
+        for (int i = 0; i < P; i++)
+        {
+            s += "0";
+        }
+        s += "}";
+
+        // use of string.Format() method
+        string value = string.Format(s, N);
+
+        // return output
+        return value;
+    }
 
     public void HoverCharacter(CharacterTileInfo character)
     {
             charModelRotate = character.charModel;
             character.charModel.SetActive(true);
             charSymbol.sprite = character.charIcon;
-            highScoreText.text = character.highScore.ToString();
+            highScoreText.text = pad_an_int(character.highScore, 8);
             charText.text = character.charName;
 
             characterTiles = FindObjectsByType<CharacterTileInfo>(FindObjectsSortMode.InstanceID);
