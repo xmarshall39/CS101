@@ -2076,6 +2076,7 @@ MonoBehaviour:
   lastMousePos: {x: 0, y: 0}
   returnPuckAnimTime: 0.5
   charNamePlate: {fileID: 1809423807}
+  cam: {fileID: 969569519}
 --- !u!1 &492317072
 GameObject:
   m_ObjectHideFlags: 0

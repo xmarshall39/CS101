@@ -55,7 +55,7 @@ public class CharacterSelectManager : MonoBehaviour
     public GameObject charModelRotate;
     public AudioSource soundTracksource;
     public Image charSymbol;
-    private CharacterTileInfo[] characterModels;
+    private CharacterTileInfo[] characterTiles;
     public void SelectCharacter(CharacterTileInfo character)
     {
         charModelRotate = character.charModel;
@@ -88,7 +88,18 @@ public class CharacterSelectManager : MonoBehaviour
             charAnnouncementsource.clip = character.charAnnounced;
             charAnnouncementsource.Play();
             charModelRotate = character.charModel;
-            charModelRotate.SetActive(true);
+            for (int i = 0; i < characterTiles.Length; i++)
+            {
+                if (characterTiles[i] != character)
+                {
+                    characterTiles[i].charModel.SetActive(false);
+                }
+
+                else
+                {
+                    charModelRotate.SetActive(true);
+                }
+            }
             charSymbol.sprite = character.charIcon;
             
         }
@@ -103,9 +114,17 @@ public class CharacterSelectManager : MonoBehaviour
             highScoreText.text = character.highScore.ToString();
             charText.text = character.charName;
 
-            characterModels = FindObjectsByType<CharacterTileInfo>(FindObjectsSortMode.InstanceID);
+            characterTiles = FindObjectsByType<CharacterTileInfo>(FindObjectsSortMode.InstanceID);
             //for each model in charactermodels
             // turn off model, except the one you hover on
+            for (int i = 0; i < characterTiles.Length; i++)
+        {
+            if (characterTiles[i] != character)
+            {
+            characterTiles[i].charModel.SetActive(false);
+            }
+
+        }
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()

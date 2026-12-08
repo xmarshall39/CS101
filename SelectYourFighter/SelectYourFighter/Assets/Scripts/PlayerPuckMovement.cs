@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 using System.Collections.Generic;
+using UnityEngine.UI;
+using System.Collections;
 using TMPro;
 
 public class PlayerPuckMovement : MonoBehaviour
@@ -16,6 +19,7 @@ public class PlayerPuckMovement : MonoBehaviour
     private float returnPuckAnimElapsed = 0f;
     private CharacterTileInfo[] buttonDetect;
     public TextMeshProUGUI charNamePlate;
+    public Camera cam;
 
     public void SetPuckState(int newState)
     {
@@ -48,6 +52,7 @@ public class PlayerPuckMovement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        FirePuckCursorRaycast();
         if (Mouse.current.rightButton.wasPressedThisFrame)
         {
             SetPuckState(3);
@@ -126,6 +131,26 @@ public class PlayerPuckMovement : MonoBehaviour
 
             default:
                 break;
+        }
+    }
+
+    void FirePuckCursorRaycast()
+    {
+        if (!EventSystem.current) return;
+        PointerEventData pointerData = new PointerEventData(EventSystem.current);
+        pointerData.position = RectTransformUtility.WorldToScreenPoint(null, playerPuck.position);
+        List<RaycastResult> results = new List<RaycastResult>();
+
+        EventSystem.current.RaycastAll(pointerData, results);
+
+        foreach (RaycastResult result in results)
+        {
+            if(result.gameObject.TryGetComponent(out CharacterTileInfo charTile))
+            {
+                CharacterSelectManager.Instance.HoverCharacter(charTile);
+                Debug.Log(result.gameObject.name);
+            }
+
         }
     }
 }

@@ -32,11 +32,10 @@ public class CharacterTileInfo : MonoBehaviour, IPointerEnterHandler, IPointerEx
         PlayerPuckMovement puck = FindAnyObjectByType<PlayerPuckMovement>();
         if (puck.currentState != PuckState.PutDown)
         {
-           CharacterSelectManager.Instance.HoverCharacter(this);
+           //CharacterSelectManager.Instance.HoverCharacter(this);
         }
         puck.SetPuckState((int)PuckState.PickUp);
         isHoverOver = true;
-        Debug.Log("is hover");
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -49,7 +48,6 @@ public class CharacterTileInfo : MonoBehaviour, IPointerEnterHandler, IPointerEx
         }
         isHoverOver = false;
 
-        Debug.Log("is not hover");
     }
 
     void Update()
