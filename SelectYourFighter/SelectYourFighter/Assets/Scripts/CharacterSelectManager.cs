@@ -16,6 +16,7 @@ public class CharacterSelectManager : MonoBehaviour
     private static CharacterSelectManager _instance;
     public static CharacterSelectManager Instance { get => _instance; }
 
+
     private void Awake()
     {
         if (_instance != null)
@@ -56,6 +57,8 @@ public class CharacterSelectManager : MonoBehaviour
     public AudioSource soundTracksource;
     public Image charSymbol;
     private CharacterTileInfo[] characterTiles;
+
+    public PlayerPuckMovement LilpuckState;
     public void SelectCharacter(CharacterTileInfo character)
     {
         charModelRotate = character.charModel;
@@ -123,20 +126,20 @@ public class CharacterSelectManager : MonoBehaviour
 
     public void HoverCharacter(CharacterTileInfo character)
     {
-            charModelRotate = character.charModel;
-            character.charModel.SetActive(true);
-            charSymbol.sprite = character.charIcon;
-            highScoreText.text = pad_an_int(character.highScore, 8);
-            charText.text = character.charName;
+        charModelRotate = character.charModel;
+        character.charModel.SetActive(true);
+        charSymbol.sprite = character.charIcon;
+        highScoreText.text = pad_an_int(character.highScore, 8);
+        charText.text = character.charName;
 
-            characterTiles = FindObjectsByType<CharacterTileInfo>(FindObjectsSortMode.InstanceID);
-            //for each model in charactermodels
-            // turn off model, except the one you hover on
-            for (int i = 0; i < characterTiles.Length; i++)
+
+        //for each model in charactermodels
+        // turn off model, except the one you hover on
+        for (int i = 0; i < characterTiles.Length; i++)
         {
             if (characterTiles[i] != character)
             {
-            characterTiles[i].charModel.SetActive(false);
+                characterTiles[i].charModel.SetActive(false);
             }
 
         }
@@ -144,12 +147,29 @@ public class CharacterSelectManager : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        characterTiles = FindObjectsByType<CharacterTileInfo>(FindObjectsSortMode.InstanceID);
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+        bool isInsideGrid = false;
+        foreach (CharacterTileInfo button in characterTiles)
+        {
+            if (button.isHoverOver)
+            {
+                isInsideGrid = true;
+            }
+        }
+
+        if (!isInsideGrid || LilpuckState.currentState == PuckState.Hidden)
+        {
+            charModelRotate.SetActive(false);
+        }
+
+        else if (isInsideGrid)
+        {
+            charModelRotate.SetActive(true);
+        }
     }
 }

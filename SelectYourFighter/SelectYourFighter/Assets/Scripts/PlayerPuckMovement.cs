@@ -64,6 +64,7 @@ public class PlayerPuckMovement : MonoBehaviour
                  * puck is not visible while mouse is not on character Grid -> SetActive-> false;
                  */
                 playerPuck.gameObject.SetActive(false);
+                
                 break;
 
 
@@ -116,11 +117,11 @@ public class PlayerPuckMovement : MonoBehaviour
                     
                 }
 
-                    if (lerpProgress >= 1 && isInsideGrid)
-                    {
-                        returnPuckAnimElapsed = 0;
-                        currentState = PuckState.PickUp;
-                    }
+               if (lerpProgress >= 1 && isInsideGrid)
+                {
+                    returnPuckAnimElapsed = 0;
+                    currentState = PuckState.PickUp;
+                }
                 else if (animProgress >= 1 && !isInsideGrid)
                 {
                     returnPuckAnimElapsed = 0;
@@ -136,20 +137,21 @@ public class PlayerPuckMovement : MonoBehaviour
 
     void FirePuckCursorRaycast()
     {
-        if (!EventSystem.current) return;
-        PointerEventData pointerData = new PointerEventData(EventSystem.current);
-        pointerData.position = RectTransformUtility.WorldToScreenPoint(null, playerPuck.position);
+        if (!EventSystem.current || !playerPuck.gameObject.activeSelf) return; // If Unity's Input EventSystem isn't initialized or our puck is gone, perform no raycasts
+        // PointerData typically refers to data on the pointer's position. But here we use PointerData to allow the puck to behave *like* the pointer so it can be used the same way
+        PointerEventData pointerData = new PointerEventData(EventSystem.current); 
+        pointerData.position = RectTransformUtility.WorldToScreenPoint(null, playerPuck.position); // We write the mock pointer position based on the puck
+
         List<RaycastResult> results = new List<RaycastResult>();
 
-        EventSystem.current.RaycastAll(pointerData, results);
-
+        EventSystem.current.RaycastAll(pointerData, results); // Here we tell the event system to pretend like the pointer is our puck JUST for this Raycast operation
         foreach (RaycastResult result in results)
         {
             if(result.gameObject.TryGetComponent(out CharacterTileInfo charTile))
             {
-                CharacterSelectManager.Instance.HoverCharacter(charTile);
-                Debug.Log(result.gameObject.name);
+                CharacterSelectManager.Instance.HoverCharacter(charTile); // We find what the mouse is hovering and we call the corresponding function
             }
+
 
         }
     }

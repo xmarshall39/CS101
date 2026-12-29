@@ -1696,9 +1696,10 @@ MonoBehaviour:
   totalHighScoreText: {fileID: 1152526620}
   charText: {fileID: 1809423807}
   charAnnouncementsource: {fileID: 902091877}
-  charModelRotate: {fileID: 0}
+  charModelRotate: {fileID: 91461844}
   soundTracksource: {fileID: 632747530}
   charSymbol: {fileID: 217719913}
+  LilpuckState: {fileID: 474474627}
 --- !u!114 &380101948
 MonoBehaviour:
   m_ObjectHideFlags: 0
